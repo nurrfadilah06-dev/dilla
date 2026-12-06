@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bukti Pengujian Tim 4 — SIM-LJI</title>
+    <style>
+        :root { color-scheme: light; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 32px; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: #f2f5fa; color: #1d2c42; }
+        .head { max-width: 1200px; margin: 0 auto 24px; }
+        h1 { margin: 0 0 6px; font-size: 26px; }
+        p { margin: 0; color: #63728a; line-height: 1.6; }
+        .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+        .card { background: #fff; border: 1px solid #dce4ef; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 22px rgba(24, 45, 80, .06); }
+        .card img { display: block; width: 100%; height: auto; border-bottom: 1px solid #e6ecf4; background: #eef3fa; }
+        .card div { padding: 13px 15px 15px; }
+        .card strong { display: block; font-size: 14px; }
+        .card span { display: block; margin-top: 4px; color: #63728a; font-size: 12px; line-height: 1.5; }
+        .badge { display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 999px; background: #e7f7ee; color: #177a4a; font-size: 11px; font-weight: 700; }
+        .note { max-width: 1200px; margin: 24px auto 0; padding: 16px 18px; background: #fff; border-left: 4px solid #2f6fed; border-radius: 10px; color: #42536c; font-size: 13px; line-height: 1.7; }
+        code { background: #eef3fa; padding: 1px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="head">
+        <h1>Bukti Pengujian Tim 4 — SIM-LJI</h1>
+        <p>Diambil dari aplikasi yang berjalan pada <code>http://127.0.0.1:8000</code> dengan database demo SQLite. Pengujian otomatis: <strong>71 passed, 456 assertions</strong>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <img src="01-dashboard-super-admin.png" alt="Dashboard Super Admin">
+            <div><strong>Dashboard Super Admin</strong><span>Menu Tim 4 tampil: Manajemen Otorisasi, Rancangan Sistem, Laporan Terpadu, Laporan Akhir.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="02-manajemen-otorisasi-daftar.png" alt="Daftar akun manajemen otorisasi">
+            <div><strong>Daftar Akun Otorisasi</strong><span>Pencarian/filter akun, ringkasan jumlah hak menu dan tindakan per akun.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="03-atur-hak-akses-keuangan.png" alt="Atur hak akses akun">
+            <div><strong>Atur Hak Akses per Akun</strong><span>Checkbox menu dan tindakan terpisah, penanda default peran, Pilih Semua/Hapus Semua, simpan dengan konfirmasi.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="04-laporan-terpadu.png" alt="Laporan terpadu">
+            <div><strong>Laporan Terpadu</strong><span>Ringkasan ditagihkan, kas diterima, piutang, utang, dan ekspor CSV.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="05-laporan-piutang.png" alt="Laporan piutang">
+            <div><strong>Laporan Piutang</strong><span>Filter periode, umur piutang, status, dan catatan keterbatasan data Tim 2.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="06-rancangan-sistem.png" alt="Rancangan sistem">
+            <div><strong>Rancangan Sistem</strong><span>Modul, peran, alur, skema database aktual, status, route, katalog otorisasi, riwayat revisi.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="07-laporan-akhir.png" alt="Laporan akhir">
+            <div><strong>Laporan Akhir</strong><span>Status per tim, hasil QA aktual, migration, integrasi, dan risiko terbuka.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="08-dashboard-finance.png" alt="Dashboard finance setelah menu klien dicabut">
+            <div><strong>Finance Tanpa Menu Klien</strong><span>Setelah <code>menu:clients</code> dicabut, menu Data Klien hilang dari sidebar; menu laporan tetap ada.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="09-finance-akses-ditolak.png" alt="Akses langsung ditolak 403">
+            <div><strong>URL Langsung Ditolak</strong><span>Finance membuka <code>/modul/clients</code> langsung → HTTP 403, bukan hanya menu disembunyikan.</span><span class="badge">Lulus</span></div>
+        </div>
+        <div class="card">
+            <img src="10-laporan-sebagai-finance.png" alt="Laporan sebagai finance">
+            <div><strong>Laporan sebagai Finance</strong><span>Akun finance tetap dapat membuka Laporan Terpadu sesuai hak defaultnya.</span><span class="badge">Lulus</span></div>
+        </div>
+    </div>
+
+    <div class="note">
+        <strong>Catatan:</strong> pengujian UI ini memakai database demo terpisah (<code>demo.sqlite</code>) agar data asli tidak berubah.
+        Hak akses Demo Keuangan yang sempat dicabut pada pengujian sudah dikembalikan ke default peran setelah pengujian selesai.
+    </div>
+</body>
+</html>
